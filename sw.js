@@ -1,4 +1,4 @@
-const CACHE_NAME = 'cash-manager-v4.0'; // version update kiya
+const CACHE_NAME = 'cash-manager-v4.1'; // version update kiya
 const urlsToCache = [
   './',
   './index.html',
