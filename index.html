@@ -12,7 +12,7 @@
     <meta name="apple-mobile-web-app-title" content="Cash Manager">
     <link rel="apple-touch-icon" href="./icons/icon-102.png">
     <style>
-        /* ===== ALL STYLES SAME AS BEFORE (compact but complete) ===== */
+        /* ===== ALL STYLES SAME AS BEFORE ===== */
         :root {
             --primary: #4361ee;
             --primary-dark: #3a56d4;
@@ -138,7 +138,6 @@
         .loan-card .value { color: #fca311; }
         .amanat-card .value { color: #9d4edd; }
         .online-payments-card .value { color: #34a853; }
-        .indrive-wallet-card .value { color: #34a853; }
         .form-section, .controls, .entries-section, .trash-section, .backup-section, .chart-container {
             background: var(--light);
             border-radius: var(--border-radius);
@@ -522,7 +521,6 @@
             <div class="card amanat-card"><h2><i class="fas fa-shield-alt"></i> Amanat Balance</h2><div class="value"><span>$</span><span id="amanatBalance">0.00</span></div></div>
             <div class="card savings-card"><h2><i class="fas fa-piggy-bank"></i> Total Savings</h2><div class="value"><span>$</span><span id="totalSavings">0.00</span></div></div>
             <div class="card online-payments-card"><h2><i class="fas fa-mobile-alt"></i> Online Payments</h2><div class="value"><span>$</span><span id="onlinePaymentsBalance">0.00</span></div></div>
-            <div class="card indrive-wallet-card"><h2><i class="fas fa-motorcycle"></i> Indrive Wallet</h2><div class="value"><span>$</span><span id="indriveWalletBalance">0.00</span></div></div>
             <div class="card balance-card"><h2><i class="fas fa-wallet"></i> Net Balance</h2><div class="value"><span>$</span><span id="remainingBalance">0.00</span></div></div>
         </section>
 
@@ -548,14 +546,6 @@
                     <div class="form-group category-group"><label for="categoryGroup"><i class="fas fa-layer-group"></i> Category</label>
                         <select id="categoryGroup">
                             <option value="">Select Category</option>
-                            <option value="Indrive">Indrive</option>
-                            <option value="Bike">Bike</option>
-                            <option value="Zarooriat">Zarooriat</option>
-                            <option value="Khwahishat">Khwahishat</option>
-                            <option value="Self Growth">Self Growth</option>
-                            <option value="Business">Business</option>
-                            <option value="Achanak">Achanak</option>
-                            <option value="Online Payments">Online Payments</option>
                         </select>
                     </div>
                     <div class="form-group category-item-group"><label for="categoryItem"><i class="fas fa-tag"></i> Item</label>
@@ -585,14 +575,14 @@
                         <option value="Loan-Received">Udhar Wapas Mila</option>
                         <option value="Amanat">Amanat Jama</option>
                         <option value="Amanat-Withdrawal">Amanat Nikasi</option>
-                        <option value="Zarooriat">Zarooriat</option>
-                        <option value="Khwahishat">Khwahishat</option>
-                        <option value="Self Growth">Self Growth</option>
-                        <option value="Business">Business</option>
                         <option value="Achanak">Achanak</option>
-                        <option value="Online Payments">Online Payments</option>
-                        <option value="Indrive">Indrive</option>
                         <option value="Bike">Bike</option>
+                        <option value="Business">Business</option>
+                        <option value="Indrive">Indrive</option>
+                        <option value="Khwahishat">Khwahishat</option>
+                        <option value="Online Payments">Online Payments</option>
+                        <option value="Self Growth">Self Growth</option>
+                        <option value="Zarooriat">Zarooriat</option>
                     </select>
                 </div>
             </div>
@@ -611,7 +601,7 @@
         <section class="charts-section tab-section" id="charts-section">
             <div class="chart-container"><h2><i class="fas fa-chart-bar"></i> Monthly Spending</h2><div class="chart-wrapper"><canvas id="barChart"></canvas></div></div>
             <div class="chart-container"><h2><i class="fas fa-chart-pie"></i>Main Category</h2><div class="chart-wrapper"><canvas id="categoryChart"></canvas></div></div>
-            <div class="chart-container"><h2><i class="fas fa-list"></i>Category Items</h2><div style="margin-bottom:10px; display:flex; gap:10px; align-items:center;"><label for="chartCategorySelect">Main Category:</label><select id="chartCategorySelect"><option value="Zarooriat">Zarooriat</option><option value="Khwahishat">Khwahishat</option><option value="Self Growth">Self Growth</option><option value="Business">Business</option><option value="Achanak">Achanak</option><option value="Online Payments">Online Payments</option><option value="Indrive">Indrive</option><option value="Bike">Bike</option></select></div><div class="chart-wrapper"><canvas id="itemChart"></canvas></div></div>
+            <div class="chart-container"><h2><i class="fas fa-list"></i>Category Items</h2><div style="margin-bottom:10px; display:flex; gap:10px; align-items:center;"><label for="chartCategorySelect">Main Category:</label><select id="chartCategorySelect"><option value="Achanak">Achanak</option><option value="Bike">Bike</option><option value="Business">Business</option><option value="Indrive">Indrive</option><option value="Khwahishat">Khwahishat</option><option value="Online Payments">Online Payments</option><option value="Self Growth">Self Growth</option><option value="Zarooriat">Zarooriat</option></select></div><div class="chart-wrapper"><canvas id="itemChart"></canvas></div></div>
             <div class="chart-container"><h2><i class="fas fa-chart-line"></i> Monthly Category Comparison</h2><div class="chart-wrapper"><canvas id="monthlyCategoryChart"></canvas></div></div>
         </section>
         <section class="chart-detail-section tab-section" id="chart-detail-section"><div class="chart-container"><h2><i class="fas fa-boxes"></i> Items Detail (All Items)</h2><div class="chart-wrapper"><canvas id="itemsDetailChart"></canvas></div></div></section>
@@ -634,7 +624,7 @@
         </section>
 
         <footer>
-            <div class="footer-content"><div class="footer-info"><h3>Cash Manager</h3><p>Cash Management System v3.3 (<span id="currentDate"></span>)<br>©Copyright 2025 by I.T. Department of ALQAAB Tech by ALQAAB-Hub | Shahbaz Ali</p></div><div class="footer-links"><h3>Connect With Us</h3><div class="social-links"><a href="https://maps.app.goo.gl/VRAW4Poyuh58bCPw5" target="_blank" title="Location"><i class="fas fa-map-marker-alt"></i></a><a href="https://www.linkedin.com/in/alqaaborg" target="_blank" title="LinkedIn"><i class="fab fa-linkedin"></i></a><a href="https://github.com/ALQAAB-Hub" target="_blank" title="GitHub"><i class="fab fa-github"></i></a><a href="https://wa.me/923261182021" target="_blank" title="WhatsApp"><i class="fab fa-whatsapp"></i></a><a href="https://www.facebook.com/alqaab.org" target="_blank" title="Facebook"><i class="fab fa-facebook"></i></a><a href="https://www.youtube.com/@ALQAAB_YT_Studio" target="_blank" title="YouTube"><i class="fab fa-youtube"></i></a></div></div></div>
+            <div class="footer-content"><div class="footer-info"><h3>Cash Manager</h3><p>Cash Management System v4.0 (<span id="currentDate"></span>)<br>©Copyright 2027 by I.T. Department of ALQAAB Tech by ALQAAB-Hub | Shahbaz Ali</p></div><div class="footer-links"><h3>Connect With Us</h3><div class="social-links"><a href="https://maps.app.goo.gl/VRAW4Poyuh58bCPw5" target="_blank" title="Location"><i class="fas fa-map-marker-alt"></i></a><a href="https://www.linkedin.com/in/alqaaborg" target="_blank" title="LinkedIn"><i class="fab fa-linkedin"></i></a><a href="https://github.com/ALQAAB-Hub" target="_blank" title="GitHub"><i class="fab fa-github"></i></a><a href="https://wa.me/923261182021" target="_blank" title="WhatsApp"><i class="fab fa-whatsapp"></i></a><a href="https://www.facebook.com/alqaab.org" target="_blank" title="Facebook"><i class="fab fa-facebook"></i></a><a href="https://www.youtube.com/@ALQAAB_YT_Studio" target="_blank" title="YouTube"><i class="fab fa-youtube"></i></a></div></div></div>
             <div class="footer-bottom"><p>Designed with ❤️ ALQAAB Hub</p></div>
         </footer>
     </div>
@@ -675,7 +665,6 @@
         const netLoan = document.getElementById('netLoan');
         const amanatBalance = document.getElementById('amanatBalance');
         const onlinePaymentsBalance = document.getElementById('onlinePaymentsBalance');
-        const indriveWalletBalanceSpan = document.getElementById('indriveWalletBalance');
         const remainingBalance = document.getElementById('remainingBalance');
         const searchInput = document.getElementById('searchInput');
         const searchBtn = document.getElementById('searchBtn');
@@ -709,26 +698,22 @@
         };
         function getDisplayType(type) { return typeDisplayMap[type] || type; }
 
-        // CATEGORY ITEMS - JazzCash & Easypaisa available in both Indrive and Online Payments
+        // UPDATED CATEGORY ITEMS (Sorted Alphabetically)
         const CATEGORY_ITEMS = {
-            "Khwahishat": ['Eating Out', 'Shopping', 'Entertainment (Movies, Netflix, Games)', 'Travel / Picnic', 'Gifts'],
-            "Zarooriat": ['Home / Rent', 'Bijli, Pani, Gas', 'Rashan (Groceries)', 'Transport (Fuel, Bus, Careem, Bike)', 'Health / Medicine'],
-            "Self Growth": ['Courses', 'Books', 'Coaching / Tuition', 'Online Subscriptions (Udemy, Coursera)'],
-            "Business": ['Investment', 'Tools / Software', 'Marketing', 'Office Expense'],
-            "Achanak": ['Medical Emergency', 'Repair (Mobile, Bike, Home)', 'Fine / Unexpected Payment'],
-            "Online Payments": ['JazzCash', 'Easypaisa', 'NayaPay', 'SadaPay', 'Faysal Bank'],
-            "Indrive": [
-                'Ride Earnings', 'Wallet Withdrawal', 'Commission Deduction',
-                'JazzCash', 'Easypaisa',
-                'Bonus / Incentive', 'Penalty / Fine', 'Wallet Load', 'Referral Earning'
-            ],
-            "Bike": ['Petrol', 'Repair', 'Other Bike Cost']
+            "Achanak": ['Fine / Unexpected Payment', 'Medical Emergency', 'Repair (Mobile, Bike, Home)'],
+            "Bike": ['Other Bike Cost', 'Petrol', 'Repair', 'Service / Oil Change', 'Tyres'],
+            "Business": ['Investment', 'Marketing', 'Office Expense', 'Tools / Software'],
+            "Indrive": ['Ride Earnings', 'Top-Up'], // Used for charts
+            "Khwahishat": ['Eating Out', 'Entertainment (Movies, Netflix, Games)', 'Gifts', 'Mobile / Electronics', 'Shopping', 'Travel / Picnic'],
+            "Online Payments": ['Easypaisa', 'Faysal Bank', 'JazzCash', 'NayaPay', 'SadaPay'],
+            "Self Growth": ['Books', 'Coaching / Tuition', 'Courses', 'Online Subscriptions (Udemy, Coursera)'],
+            "Zarooriat": ['Bijli, Pani, Gas', 'Education / Fees', 'Health / Medicine', 'Home / Rent', 'Rashan (Groceries)', 'Transport (Fuel, Bus, Careem, Bike)']
         };
 
         const MAIN_CATEGORY_COLORS = {
-            'Zarooriat': '#fca311', 'Khwahishat': '#000000', 'Self Growth': '#7209b7',
-            'Business': '#4361ee', 'Achanak': '#f72585', 'Online Payments': '#34a853',
-            'Indrive': '#34a853', 'Bike': '#ff9800'
+            'Achanak': '#f72585', 'Bike': '#ff9800', 'Business': '#4361ee', 
+            'Indrive': '#34a853', 'Khwahishat': '#000000', 'Online Payments': '#34a853', 
+            'Self Growth': '#7209b7', 'Zarooriat': '#fca311'
         };
 
         function getColorForLabel(label) {
@@ -738,14 +723,58 @@
             return null;
         }
 
-        function populateCategoryItems(group) {
+        // Dynamic Category Loading based on Type
+        function updateCategoryDropdowns(type, selectedGroup = '') {
+            categoryGroupSelect.innerHTML = '<option value="">Select Category</option>';
+            
+            let availableCategories = [];
+            if (type === 'Income') {
+                // Income Categories (Alphabetical)
+                availableCategories = ['Business', 'Indrive', 'Online Payments'];
+            } else if (type === 'Expense') {
+                // Expense Categories (Alphabetical)
+                availableCategories = ['Achanak', 'Bike', 'Business', 'Indrive', 'Khwahishat', 'Online Payments', 'Self Growth', 'Zarooriat'];
+            }
+            
+            availableCategories.forEach(cat => {
+                const opt = document.createElement('option');
+                opt.value = cat;
+                opt.textContent = cat;
+                categoryGroupSelect.appendChild(opt);
+            });
+            
+            if (selectedGroup) {
+                categoryGroupSelect.value = selectedGroup;
+                populateCategoryItems(selectedGroup, type);
+            } else {
+                populateCategoryItems('', type);
+            }
+        }
+
+        function populateCategoryItems(group, type = 'Expense') {
             categoryItemSelect.innerHTML = '<option value="">Select Item</option>';
-            if (!group || !CATEGORY_ITEMS[group]) return;
-            for (const item of CATEGORY_ITEMS[group]) {
+            if (!group) return;
+            
+            let itemsToShow = [];
+            if (group === 'Indrive') {
+                // For Indrive, filter based on Type
+                if (type === 'Income') itemsToShow = ['Ride Earnings'];
+                else if (type === 'Expense') itemsToShow = ['Top-Up'];
+                else itemsToShow = CATEGORY_ITEMS['Indrive'];
+            } else {
+                itemsToShow = CATEGORY_ITEMS[group] || [];
+            }
+
+            for (const item of itemsToShow) {
                 const opt = document.createElement('option');
                 opt.value = item;
                 opt.textContent = item;
                 categoryItemSelect.appendChild(opt);
+            }
+
+            // AUTO SELECT IF ONLY ONE ITEM EXISTS (Specifically for Indrive)
+            if (group === 'Indrive' && itemsToShow.length === 1) {
+                categoryItemSelect.value = itemsToShow[0];
             }
         }
 
@@ -797,11 +826,11 @@
         function saveToLocalStorage() { localStorage.setItem('expenseEntries', JSON.stringify(entries)); localStorage.setItem('expenseTrash', JSON.stringify(trash)); }
         async function saveData() { await saveToIndexedDB(); }
 
-        // ======================= RENDER FUNCTIONS (same as before) =======================
+        // ======================= RENDER FUNCTIONS =======================
         function escapeHtml(str) { if (!str) return ''; return str.replace(/[&<>]/g, function(m) { if (m === '&') return '&amp;'; if (m === '<') return '&lt;'; if (m === '>') return '&gt;'; return m; }); }
         function formatDate(dateString) { const options = { year: 'numeric', month: 'short', day: 'numeric' }; return new Date(dateString).toLocaleDateString(undefined, options); }
 
-        function renderEntries() { /* same as before, omitted for brevity but fully functional */ 
+        function renderEntries() { 
             const searchTerm = searchInput.value.toLowerCase();
             const categoryFilter = filterCategory.value;
             const startDateFilter = startDate.value;
@@ -872,7 +901,7 @@
             if (selectAllEntries) selectAllEntries.checked = checkboxes.length > 0 && Array.from(checkboxes).every(cb => cb.checked);
         }
 
-        function renderTrash() { /* same as before, omitted for brevity but fully functional */ 
+        function renderTrash() { 
             if (trash.length === 0) { trashList.innerHTML = ''; document.getElementById('trashMobileContainer').innerHTML = ''; noTrash.style.display = 'block'; return; }
             noTrash.style.display = 'none';
             const isMobile = window.innerWidth <= 768;
@@ -930,26 +959,44 @@
         function editEntry(id) {
             const entry = entries.find(e => e.id === id); if (!entry) return;
             document.getElementById('amount').value = entry.amount;
-            document.getElementById('categoryGroup').value = entry.categoryGroup || '';
-            populateCategoryItems(entry.categoryGroup);
-            document.getElementById('categoryItem').value = entry.categoryItem || '';
+            
+            // Update type first, then dynamically load categories
             document.getElementById('type').value = entry.type;
+            updateCategoryDropdowns(entry.type, entry.categoryGroup || '');
+            
+            document.getElementById('categoryItem').value = entry.categoryItem || '';
             document.getElementById('date').value = entry.date;
             document.getElementById('note').value = entry.note || '';
             document.getElementById('personName').value = entry.personName || '';
+            
             const catGroup = document.querySelector('.category-group');
             const catItem = document.querySelector('.category-item-group');
-            if (entry.type === 'Income') { catGroup.style.display = 'block'; catItem.style.display = 'block'; personNameGroup.style.display = 'none'; }
-            else if (entry.type === 'Savings' || entry.type === 'Savings-Withdrawal') { catGroup.style.display = 'none'; catItem.style.display = 'none'; personNameGroup.style.display = 'none'; }
-            else if (entry.type.includes('Loan') || entry.type.includes('Amanat')) { catGroup.style.display = 'none'; catItem.style.display = 'none'; personNameGroup.style.display = 'block'; }
-            else { catGroup.style.display = 'block'; catItem.style.display = 'block'; personNameGroup.style.display = 'none'; }
-            editingId = id; document.querySelector('.btn-primary').innerHTML = '<i class="fas fa-save"></i> Update Entry'; document.querySelector('.form-section').scrollIntoView({ behavior: 'smooth' });
+            
+            if (entry.type === 'Income' || entry.type === 'Expense') { 
+                catGroup.style.display = 'block'; 
+                catItem.style.display = 'block'; 
+                personNameGroup.style.display = 'none'; 
+            }
+            else if (entry.type === 'Savings' || entry.type === 'Savings-Withdrawal') { 
+                catGroup.style.display = 'none'; 
+                catItem.style.display = 'none'; 
+                personNameGroup.style.display = 'none'; 
+            }
+            else if (entry.type.includes('Loan') || entry.type.includes('Amanat')) { 
+                catGroup.style.display = 'none'; 
+                catItem.style.display = 'none'; 
+                personNameGroup.style.display = 'block'; 
+            }
+            
+            editingId = id; 
+            document.querySelector('.btn-primary').innerHTML = '<i class="fas fa-save"></i> Update Entry'; 
+            document.querySelector('.form-section').scrollIntoView({ behavior: 'smooth' });
         }
         async function deleteEntry(id) { const idx = entries.findIndex(e => e.id === id); if (idx === -1) return; const [deleted] = entries.splice(idx, 1); trash.push(deleted); await saveData(); updateDashboard(); renderEntries(); renderTrash(); initCharts(); }
         async function restoreEntry(id) { const idx = trash.findIndex(t => t.id === id); if (idx === -1) return; const [restored] = trash.splice(idx, 1); entries.push(restored); await saveData(); updateDashboard(); renderEntries(); renderTrash(); initCharts(); }
         async function permanentDelete(id) { const idx = trash.findIndex(t => t.id === id); if (idx !== -1) { trash.splice(idx, 1); await saveData(); renderTrash(); } }
 
-        // ======================= CHARTS (unchanged logic) =======================
+        // ======================= CHARTS =======================
         function getMonthlyData() {
             const months = []; const now = new Date();
             for (let i = 5; i >= 0; i--) { const d = new Date(now.getFullYear(), now.getMonth() - i, 1); months.push(d.toLocaleString('default', { month: 'short', year: 'numeric' })); }
@@ -961,7 +1008,7 @@
             return { labels: months, income, expenses };
         }
         function getCategoryData() {
-            const categories = ['Zarooriat', 'Khwahishat', 'Self Growth', 'Business', 'Achanak', 'Online Payments', 'Indrive', 'Bike'];
+            const categories = ['Achanak', 'Bike', 'Business', 'Indrive', 'Khwahishat', 'Online Payments', 'Self Growth', 'Zarooriat'];
             const data = new Array(categories.length).fill(0);
             entries.filter(e => e.type === 'Expense' && e.categoryGroup).forEach(e => { const idx = categories.indexOf(e.categoryGroup); if (idx !== -1) data[idx] += e.amount; });
             return { labels: categories, data };
@@ -996,7 +1043,7 @@
         function getMonthlyCategoryComparisonData() {
             const now = new Date(); const months = [];
             for (let i = 5; i >= 0; i--) { const d = new Date(now.getFullYear(), now.getMonth() - i, 1); months.push(d.toLocaleString('default', { month: 'short', year: 'numeric' })); }
-            const categories = ['Zarooriat', 'Khwahishat', 'Self Growth', 'Business', 'Achanak', 'Online Payments', 'Indrive', 'Bike'];
+            const categories = ['Achanak', 'Bike', 'Business', 'Indrive', 'Khwahishat', 'Online Payments', 'Self Growth', 'Zarooriat'];
             const datasets = categories.map((cat, idx) => ({ label: cat, data: new Array(6).fill(0), borderColor: MAIN_CATEGORY_COLORS[cat] || '#cccccc', backgroundColor: 'transparent', tension: 0.2 }));
             entries.forEach(entry => {
                 if ((entry.type !== 'Expense' && !(entry.type === 'Income' && (entry.categoryGroup === 'Online Payments' || entry.categoryGroup === 'Indrive'))) || !entry.categoryGroup) return;
@@ -1025,7 +1072,7 @@
             itemsDetailChart = new Chart(itemsCtx, { type: 'bar', data: { labels: allItems.labels, datasets: [{ label: 'Items Detail', data: allItems.data, backgroundColor: allItems.labels.map(l => getColorForLabel(l) || '#6a4c93') }] }, options: { responsive: true, maintainAspectRatio: false, scales: { y: { beginAtZero: true, grid: { color: gridColor }, ticks: { color: textColor, callback: v => '$' + v } }, x: { ticks: { color: textColor } } }, plugins: { legend: { labels: { color: textColor } } } } });
         }
 
-        // ======================= DASHBOARD (UPDATED: Online Payments includes Indrive JazzCash/Easypaisa) =======================
+        // ======================= DASHBOARD (UPDATED AS PER REQUEST) =======================
         function updateDashboard() {
             const income = entries.filter(e => e.type === 'Income').reduce((s,e)=>s+e.amount,0);
             const expenses = entries.filter(e => e.type === 'Expense').reduce((s,e)=>s+e.amount,0);
@@ -1041,32 +1088,32 @@
             const netLoanAmount = (loanTaken + loanReceived) - (loanGiven + loanReturned);
             const netAmanat = amanatDep - amanatWith;
             
-            // Online Payments net balance: includes both category 'Online Payments' and Indrive entries with JazzCash/Easypaisa
+            // Online Payments Balance Logic Update:
+            // Includes normal Online Payments AND Indrive Top-Up (Expense)
             const onlinePaymentsIncome = entries.filter(e => 
-                (e.categoryGroup === 'Online Payments' && e.type === 'Income') ||
-                (e.categoryGroup === 'Indrive' && e.type === 'Income' && (e.categoryItem === 'JazzCash' || e.categoryItem === 'Easypaisa'))
+                (e.categoryGroup === 'Online Payments' && e.type === 'Income')
             ).reduce((s,e)=>s+e.amount,0);
+            
             const onlinePaymentsExpense = entries.filter(e => 
                 (e.categoryGroup === 'Online Payments' && e.type === 'Expense') ||
-                (e.categoryGroup === 'Indrive' && e.type === 'Expense' && (e.categoryItem === 'JazzCash' || e.categoryItem === 'Easypaisa'))
+                (e.categoryGroup === 'Indrive' && e.type === 'Expense' && e.categoryItem === 'Top-Up')
             ).reduce((s,e)=>s+e.amount,0);
+            
             const netOnline = onlinePaymentsIncome - onlinePaymentsExpense;
             
-            // Indrive Wallet: only specific items (exclude JazzCash/Easypaisa)
-            const walletIncomeItems = ['Ride Earnings', 'Wallet Load', 'Referral Earning', 'Bonus / Incentive'];
-            const walletExpenseItems = ['Wallet Withdrawal', 'Commission Deduction', 'Penalty / Fine'];
-            const indriveIncome = entries.filter(e => e.categoryGroup === 'Indrive' && e.type === 'Income' && walletIncomeItems.includes(e.categoryItem)).reduce((s,e)=>s+e.amount,0);
-            const indriveExpense = entries.filter(e => e.categoryGroup === 'Indrive' && e.type === 'Expense' && walletExpenseItems.includes(e.categoryItem)).reduce((s,e)=>s+e.amount,0);
-            const indriveWallet = indriveIncome - indriveExpense;
-            
+            // Net Balance calculation remains the same (automatically handles expenses)
             const balance = income - expenses - netSavings + netLoanAmount;
-            totalIncome.textContent = income.toFixed(2); totalExpenses.textContent = expenses.toFixed(2); totalSavings.textContent = netSavings.toFixed(2);
-            netLoan.textContent = netLoanAmount.toFixed(2); amanatBalance.textContent = netAmanat.toFixed(2); onlinePaymentsBalance.textContent = netOnline.toFixed(2);
-            indriveWalletBalanceSpan.textContent = indriveWallet.toFixed(2);
+            
+            totalIncome.textContent = income.toFixed(2); 
+            totalExpenses.textContent = expenses.toFixed(2); 
+            totalSavings.textContent = netSavings.toFixed(2);
+            netLoan.textContent = netLoanAmount.toFixed(2); 
+            amanatBalance.textContent = netAmanat.toFixed(2); 
+            onlinePaymentsBalance.textContent = netOnline.toFixed(2);
             remainingBalance.textContent = balance.toFixed(2);
         }
 
-        // Backup functions (same as before, omitted for brevity but included in final)
+        // Backup functions
         function getUniqueBackupFilename() { const now = new Date(); const pad = n => n.toString().padStart(2,'0'); return `expense_manager_backup_${now.getFullYear()}${pad(now.getMonth()+1)}${pad(now.getDate())}_${pad(now.getHours())}${pad(now.getMinutes())}${pad(now.getSeconds())}.json`; }
         function saveDirectoryHandle(dirHandle) { return new Promise((resolve,reject)=>{ const req=indexedDB.open('fsHandleDB',1); req.onupgradeneeded=e=>{ const idb=e.target.result; if(!idb.objectStoreNames.contains('handles')) idb.createObjectStore('handles'); }; req.onsuccess=e=>{ const idb=e.target.result; const tx=idb.transaction('handles','readwrite'); tx.objectStore('handles').put(dirHandle,'backupDir'); tx.oncomplete=()=>{ idb.close(); resolve(); }; tx.onerror=()=>{ idb.close(); reject(tx.error); }; }; req.onerror=e=>reject(e.target.error); }); }
         function getStoredDirectoryHandle() { return new Promise((resolve,reject)=>{ const req=indexedDB.open('fsHandleDB',1); req.onupgradeneeded=e=>{ const idb=e.target.result; if(!idb.objectStoreNames.contains('handles')) idb.createObjectStore('handles'); }; req.onsuccess=e=>{ const idb=e.target.result; const tx=idb.transaction('handles','readonly'); const getReq=tx.objectStore('handles').get('backupDir'); getReq.onsuccess=()=>{ idb.close(); resolve(getReq.result); }; getReq.onerror=()=>{ idb.close(); resolve(undefined); }; }; req.onerror=e=>reject(e.target.error); }); }
@@ -1084,7 +1131,6 @@
             report += `Amanat Balance: $${amanatBalance.innerText}\n`;
             report += `Total Savings: $${totalSavings.innerText}\n`;
             report += `Online Payments: $${onlinePaymentsBalance.innerText}\n`;
-            report += `Indrive Wallet: $${indriveWalletBalanceSpan.innerText}\n`;
             report += `Net Balance: $${remainingBalance.innerText}\n\n`;
             report += "Recent entries:\n";
             const recent = [...entries].sort((a,b)=>new Date(b.date)-new Date(a.date)).slice(0,10);
@@ -1102,7 +1148,6 @@
         async function restoreSelectedEntries() { const cbs=document.querySelectorAll('.trash-checkbox:checked'); if(cbs.length===0){ alert('Please select at least one entry to restore.'); return; } if(confirm(`Restore ${cbs.length} items?`)){ for(const cb of cbs) await restoreEntry(parseInt(cb.dataset.id)); } }
         async function permanentDeleteSelectedEntries() { const cbs=document.querySelectorAll('.trash-checkbox:checked'); if(cbs.length===0){ alert('Please select at least one entry to permanently delete.'); return; } if(confirm(`Permanently delete ${cbs.length} items? This cannot be undone.`)){ for(const cb of cbs) await permanentDelete(parseInt(cb.dataset.id)); } }
         async function emptyTrash() { if(trash.length===0){ alert('Trash is already empty!'); return; } if(confirm('Empty entire trash? This cannot be undone.')){ trash=[]; await saveData(); renderTrash(); alert('Trash emptied.'); } }
-        function addSampleData() { /* no sample data */ }
         const fileInput = document.createElement('input'); fileInput.type='file'; fileInput.accept='.json'; fileInput.style.display='none'; fileInput.id='fileInput'; fileInput.addEventListener('change', async function(event){ const file=event.target.files[0]; if(!file) return; const reader=new FileReader(); reader.onload=async function(e){ try{ const data=JSON.parse(e.target.result); function mapImportedEntry(en){ const id=en.id||(Date.now()+Math.floor(Math.random()*1000)); const amount=typeof en.amount==='string'?parseFloat(en.amount):(en.amount||0); const categoryGroup=en.categoryGroup??en.mainCategory??en.main_category??''; const categoryItem=en.categoryItem??en.subCategory??en.sub_category??''; const type=en.type||'Expense'; const date=en.date||new Date().toISOString().split('T')[0]; const note=en.note||''; const personName=en.personName??en.person??''; return { id, amount, categoryGroup, categoryItem, type, date, note, personName }; } let importedEntries=[], importedTrash=[]; if(Array.isArray(data.entries)){ importedEntries=data.entries.map(mapImportedEntry); if(Array.isArray(data.trash)) importedTrash=data.trash.map(mapImportedEntry); } else if(Array.isArray(data)){ importedEntries=data.map(mapImportedEntry); } else if(Array.isArray(data.backup) && data.backup.length){ importedEntries=data.backup.map(mapImportedEntry); } else { alert('Invalid backup file format.'); return; } const existingIds=new Set(entries.map(en=>en.id)); for(const im of importedEntries){ if(!existingIds.has(im.id)){ entries.push(im); existingIds.add(im.id); } else { im.id=Date.now()+Math.floor(Math.random()*100000)+Math.floor(Math.random()*1000); entries.push(im); } } const existingTrashIds=new Set(trash.map(t=>t.id)); for(const imt of importedTrash){ if(!existingTrashIds.has(imt.id)) trash.push(imt); } await saveData(); updateDashboard(); renderEntries(); renderTrash(); initCharts(); alert('Data imported successfully!'); } catch(error){ alert('Error reading backup file: '+error.message); } }; reader.readAsText(file); }); document.body.appendChild(fileInput);
         document.getElementById("backupBtn").addEventListener("click",function(){ document.querySelector(".backup-section").scrollIntoView({ behavior: "smooth" }); });
         window.addEventListener('resize', () => { renderEntries(); renderTrash(); });
@@ -1113,14 +1158,32 @@
             resetAll.addEventListener('click', resetAllData);
             entryForm.addEventListener('submit', handleFormSubmit);
             toggleTrash.addEventListener('click', () => { trashContent.classList.toggle('show'); toggleTrash.innerHTML = trashContent.classList.contains('show') ? '<i class="fas fa-chevron-up"></i> Hide Trash' : '<i class="fas fa-chevron-down"></i> Show Trash'; });
+            
             typeSelect.addEventListener('change', function() {
+                updateCategoryDropdowns(this.value);
+                
                 const catGroup = document.querySelector('.category-group'); const catItem = document.querySelector('.category-item-group');
-                if (this.value === 'Income') { catGroup.style.display = 'block'; catItem.style.display = 'block'; personNameGroup.style.display = 'none'; }
-                else if (this.value === 'Savings' || this.value === 'Savings-Withdrawal') { catGroup.style.display = 'none'; catItem.style.display = 'none'; personNameGroup.style.display = 'none'; }
-                else if (this.value.includes('Loan') || this.value.includes('Amanat')) { catGroup.style.display = 'none'; catItem.style.display = 'none'; personNameGroup.style.display = 'block'; }
-                else { catGroup.style.display = 'block'; catItem.style.display = 'block'; personNameGroup.style.display = 'none'; }
+                if (this.value === 'Income' || this.value === 'Expense') { 
+                    catGroup.style.display = 'block'; 
+                    catItem.style.display = 'block'; 
+                    personNameGroup.style.display = 'none'; 
+                }
+                else if (this.value === 'Savings' || this.value === 'Savings-Withdrawal') { 
+                    catGroup.style.display = 'none'; 
+                    catItem.style.display = 'none'; 
+                    personNameGroup.style.display = 'none'; 
+                }
+                else if (this.value.includes('Loan') || this.value.includes('Amanat')) { 
+                    catGroup.style.display = 'none'; 
+                    catItem.style.display = 'none'; 
+                    personNameGroup.style.display = 'block'; 
+                }
             });
-            categoryGroupSelect.addEventListener('change', function() { populateCategoryItems(this.value); if (typeSelect.value === 'Income') { document.querySelector('.category-group').style.display = 'block'; document.querySelector('.category-item-group').style.display = 'block'; } });
+            
+            categoryGroupSelect.addEventListener('change', function() { 
+                populateCategoryItems(this.value, typeSelect.value); 
+            });
+            
             searchBtn.addEventListener('click', () => { currentPage = 1; renderEntries(); });
             searchInput.addEventListener('keyup', (e) => { if (e.key === 'Enter') { currentPage = 1; renderEntries(); } });
             startDate.addEventListener('change', () => { currentPage = 1; renderEntries(); });
@@ -1168,13 +1231,21 @@
             const personName = document.getElementById('personName').value;
             if (amount <= 0) { alert('Amount must be greater than 0'); return; }
             if ((type.includes('Loan') || type.includes('Amanat')) && !personName.trim()) { alert('Please enter person name for loan/amanat entries'); return; }
+            
             let finalCategoryGroup = categoryGroup, finalCategoryItem = categoryItem;
-            if (type === 'Income') {
-                if (categoryGroup === 'Online Payments' || categoryGroup === 'Indrive') { finalCategoryGroup = categoryGroup; finalCategoryItem = categoryItem; }
-                else { finalCategoryGroup = ''; finalCategoryItem = 'Salary'; }
-            } else if (type === 'Savings' || type === 'Savings-Withdrawal' || type.includes('Loan') || type.includes('Amanat')) {
-                finalCategoryGroup = ''; finalCategoryItem = '';
+            if (type === 'Income' || type === 'Expense') {
+                if (categoryGroup) { 
+                    finalCategoryGroup = categoryGroup; 
+                    finalCategoryItem = categoryItem; 
+                } else { 
+                    finalCategoryGroup = ''; 
+                    finalCategoryItem = 'Salary'; 
+                }
+            } else {
+                finalCategoryGroup = ''; 
+                finalCategoryItem = '';
             }
+            
             if (editingId !== null) {
                 entries = entries.map(entry => { if (entry.id === editingId) return { ...entry, amount, categoryGroup: finalCategoryGroup, categoryItem: finalCategoryItem, type, date, note, personName: (type.includes('Loan')||type.includes('Amanat'))?personName:'' }; return entry; });
                 editingId = null; document.querySelector('.btn-primary').innerHTML = '<i class="fas fa-save"></i> Add Entry';
@@ -1183,7 +1254,14 @@
                 entries.push(newEntry);
             }
             await saveData();
-            entryForm.reset(); document.getElementById('date').value = new Date().toISOString().split('T')[0]; typeSelect.value = 'Expense'; categoryGroupSelect.value = ''; categoryItemSelect.innerHTML = '<option value="">Select Item</option>'; personNameGroup.style.display = 'none'; document.querySelector('.category-group').style.display = 'block'; document.querySelector('.category-item-group').style.display = 'block';
+            entryForm.reset(); 
+            document.getElementById('date').value = new Date().toISOString().split('T')[0]; 
+            typeSelect.value = 'Expense'; 
+            updateCategoryDropdowns('Expense'); // Reset to default Expense categories
+            personNameGroup.style.display = 'none'; 
+            document.querySelector('.category-group').style.display = 'block'; 
+            document.querySelector('.category-item-group').style.display = 'block';
+            
             updateDashboard(); renderEntries(); initCharts();
         }
         document.addEventListener('DOMContentLoaded', async () => {
@@ -1193,7 +1271,9 @@
             await initDB();
             updateDashboard(); renderEntries(); renderTrash(); initCharts();
             setupEventListeners();
-            populateCategoryItems(categoryGroupSelect.value);
+            
+            // Initialize category dropdowns for the default type (Expense)
+            updateCategoryDropdowns('Expense');
         });
     </script>
     <script>
