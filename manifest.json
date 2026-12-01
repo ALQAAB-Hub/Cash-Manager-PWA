@@ -1,13 +1,16 @@
 {
+  "id": "/",
   "name": "Cash Manager",
   "short_name": "Cash",
+  "description": "A simple cash management app for riders.",
   "start_url": ".",
+  "scope": "./",
   "display": "standalone",
   "background_color": "#ffffff",
   "theme_color": "#4361ee",
   "icons": [
     { "src": "./icons/icon-102.jpg", "sizes": "102x102", "type": "image/jpeg" },
-    { "src": "./icons/icon-192.jpg", "sizes": "192x192", "type": "image/jpeg" },
-    { "src": "./icons/icon-512.jpg", "sizes": "512x512", "type": "image/jpeg" }
+    { "src": "./icons/icon-192.jpg", "sizes": "192x192", "type": "image/jpeg", "purpose": "any maskable" },
+    { "src": "./icons/icon-512.jpg", "sizes": "512x512", "type": "image/jpeg", "purpose": "any maskable" }
   ]
 }
