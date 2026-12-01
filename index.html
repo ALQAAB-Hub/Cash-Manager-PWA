@@ -84,8 +84,8 @@
             color: transparent;
             font-weight: 700;
         }
-        .header-actions { display: flex; gap: 12px; flex-wrap: wrap; }
-        .theme-toggle, .reset-btn, .backup-btn, .report-btn {
+        .header-actions { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
+        .theme-toggle, .reset-btn, .backup-btn, .report-btn, .install-btn {
             background: var(--primary);
             color: white;
             border: none;
@@ -103,7 +103,8 @@
         .reset-btn { background: var(--danger); }
         .backup-btn { background: var(--success); }
         .report-btn { background: var(--secondary); }
-        .theme-toggle:hover, .reset-btn:hover, .backup-btn:hover, .report-btn:hover {
+        .install-btn { background: #34a853; }
+        .theme-toggle:hover, .reset-btn:hover, .backup-btn:hover, .report-btn:hover, .install-btn:hover {
             transform: translateY(-2px);
             opacity: 0.9;
         }
@@ -432,6 +433,7 @@
             #mobileThemeToggleBtn { background: var(--warning); }
             #mobileReportBtn { background: var(--secondary); }
             #mobileBackupBtn { background: var(--success); }
+            #mobileInstallBtn { background: #34a853; }
             .mobile-tabs { display: flex; justify-content: space-around; background: var(--light); border-radius: var(--border-radius); margin-bottom: 20px; box-shadow: var(--box-shadow); overflow-x: auto; white-space: nowrap; padding: 8px 4px; position: sticky; top: 0; z-index: 100; }
             .mobile-tab { flex: 1; text-align: center; padding: 8px 4px; font-size: 0.75rem; font-weight: 600; color: var(--gray); background: transparent; border: none; border-radius: 30px; cursor: pointer; transition: all 0.2s; }
             .mobile-tab i { margin-right: 4px; font-size: 0.9rem; }
@@ -501,12 +503,14 @@
                 <h1>Cash Manager</h1>
             </div>
             <div class="header-actions desktop-only">
+                <button id="installAppBtn" class="install-btn" style="display: none;"><i class="fas fa-download"></i> Install App</button>
                 <button id="resetAll" class="reset-btn"><i class="fas fa-redo"></i> Reset Data</button>
                 <button id="themeToggle" class="theme-toggle"><i class="fas fa-moon"></i> Dark Mode</button>
                 <button class="report-btn" id="generateReport"><i class="fas fa-file-alt"></i> Generate Report</button>
                 <button class="backup-btn" id="backupBtn"><i class="fas fa-cloud-download-alt"></i> Backup</button>
             </div>
             <div class="mobile-header-buttons mobile-only">
+                <button id="mobileInstallBtn" style="display: none;"><i class="fas fa-download"></i></button>
                 <button id="mobileResetBtn"><i class="fas fa-trash-alt"></i></button>
                 <button id="mobileThemeToggleBtn"><i class="fas fa-moon"></i></button>
                 <button id="mobileReportBtn"><i class="fas fa-file-alt"></i></button>
@@ -640,10 +644,57 @@
 
     <script>
         if ('serviceWorker' in navigator) {
-            navigator.serviceWorker.register('https://alqaab-hub.github.io/Cash-Manager-PWA/sw.js')
+            // Changed to relative path for better compatibility
+            navigator.serviceWorker.register('./sw.js')
                 .then(reg => console.log('Service Worker registered:', reg))
                 .catch(err => console.error('Service Worker registration failed:', err));
         }
+
+        // PWA Install Button Logic
+        let deferredPrompt;
+        const installBtn = document.getElementById('installAppBtn');
+        const mobileInstallBtn = document.getElementById('mobileInstallBtn');
+
+        window.addEventListener('beforeinstallprompt', (e) => {
+            // Prevent Chrome 67 and earlier from automatically showing the prompt
+            e.preventDefault();
+            // Stash the event so it can be triggered later.
+            deferredPrompt = e;
+            // Update UI to notify the user they can add to home screen
+            if (installBtn) installBtn.style.display = 'flex';
+            if (mobileInstallBtn) mobileInstallBtn.style.display = 'inline-flex';
+        });
+
+        function handleInstallClick() {
+            if (deferredPrompt) {
+                // Show the install prompt
+                deferredPrompt.prompt();
+                // Wait for the user to respond to the prompt
+                deferredPrompt.userChoice.then((choiceResult) => {
+                    if (choiceResult.outcome === 'accepted') {
+                        console.log('User accepted the install prompt');
+                    } else {
+                        console.log('User dismissed the install prompt');
+                    }
+                    deferredPrompt = null;
+                    // Hide buttons after prompt is shown
+                    if (installBtn) installBtn.style.display = 'none';
+                    if (mobileInstallBtn) mobileInstallBtn.style.display = 'none';
+                });
+            }
+        }
+
+        if (installBtn) installBtn.addEventListener('click', handleInstallClick);
+        if (mobileInstallBtn) mobileInstallBtn.addEventListener('click', handleInstallClick);
+
+        window.addEventListener('appinstalled', () => {
+            // Log install to analytics
+            console.log('INSTALL: Success');
+            // Hide the install buttons
+            if (installBtn) installBtn.style.display = 'none';
+            if (mobileInstallBtn) mobileInstallBtn.style.display = 'none';
+            deferredPrompt = null;
+        });
     </script>
     <script>
         // ======================= DATABASE & GLOBALS =======================
