@@ -1,4 +1,4 @@
-const CACHE_NAME = 'cash-manager-v4.4'; // version update kiya
+const CACHE_NAME = 'cash-manager-v5.0'; // Version thori badha di hai taake naya cache bane
 const urlsToCache = [
   './',
   './index.html',
@@ -38,7 +38,6 @@ self.addEventListener('fetch', event => {
   event.respondWith(
     caches.match(event.request).then(response => {
       return response || fetch(event.request).then(networkResponse => {
-        // Cache new files dynamically (optional)
         if (networkResponse && networkResponse.status === 200) {
           const responseToCache = networkResponse.clone();
           caches.open(CACHE_NAME).then(cache => {
@@ -48,7 +47,6 @@ self.addEventListener('fetch', event => {
         return networkResponse;
       });
     }).catch(() => {
-      // Offline fallback – only for HTML requests you might want a custom page
       if (event.request.mode === 'navigate') {
         return caches.match('./index.html');
       }
