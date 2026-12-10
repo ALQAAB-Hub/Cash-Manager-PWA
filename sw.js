@@ -1,4 +1,4 @@
-const CACHE_NAME = 'cash-manager-v5.0'; // Version thori badha di hai taake naya cache bane
+const CACHE_NAME = 'cash-manager-v6.0';
 const urlsToCache = [
   './',
   './index.html',
@@ -7,53 +7,19 @@ const urlsToCache = [
   './icons/icon-192.jpg',
   './icons/icon-512.jpg',
   './js/chart.js',
-  './js/all.min.js'
+  './js/all.min.js',
+  './js/jspdf.umd.min.js'
 ];
 
-// Install
 self.addEventListener('install', event => {
-  event.waitUntil(
-    caches.open(CACHE_NAME)
-      .then(cache => cache.addAll(urlsToCache))
-      .then(() => self.skipWaiting())
-      .catch(err => console.error('Cache addAll failed:', err))
-  );
+  event.waitUntil(caches.open(CACHE_NAME).then(c => c.addAll(urlsToCache)).then(() => self.skipWaiting()).catch(e => console.error(e)));
 });
-
-// Activate
 self.addEventListener('activate', event => {
-  event.waitUntil(
-    caches.keys().then(keys => {
-      return Promise.all(
-        keys.map(key => {
-          if (key !== CACHE_NAME) return caches.delete(key);
-        })
-      );
-    }).then(() => self.clients.claim())
-  );
+  event.waitUntil(caches.keys().then(keys => Promise.all(keys.map(k => { if (k !== CACHE_NAME) return caches.delete(k); }))).then(() => self.clients.claim()));
 });
-
-// Fetch (offline‑first)
 self.addEventListener('fetch', event => {
-  event.respondWith(
-    caches.match(event.request).then(response => {
-      return response || fetch(event.request).then(networkResponse => {
-        if (networkResponse && networkResponse.status === 200) {
-          const responseToCache = networkResponse.clone();
-          caches.open(CACHE_NAME).then(cache => {
-            cache.put(event.request, responseToCache);
-          });
-        }
-        return networkResponse;
-      });
-    }).catch(() => {
-      if (event.request.mode === 'navigate') {
-        return caches.match('./index.html');
-      }
-      return new Response('Offline – connect to internet and refresh.', {
-        status: 503,
-        statusText: 'Service Unavailable'
-      });
-    })
-  );
+  event.respondWith(caches.match(event.request).then(r => r || fetch(event.request).then(nr => { if (nr && nr.status === 200) { const c = nr.clone(); caches.open(CACHE_NAME).then(cc => cc.put(event.request, c)); } return nr; })).catch(() => {
+    if (event.request.mode === 'navigate') return caches.match('./index.html');
+    return new Response('Offline', { status: 503, statusText: 'Service Unavailable' });
+  }));
 });
